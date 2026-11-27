@@ -4,6 +4,38 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Youssef Ahrour, Backend Developer. Portfolio of projects including an incident lifecycle manager and PostgreSQL backup tooling."
+    />
+    <meta name="author" content="Youssef Ahrour" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Youssef Ahrour · Backend Developer" />
+    <meta
+      property="og:description"
+      content="Backend Developer. View my projects and get in touch."
+    />
+    <meta property="og:url" content="https://yahrour.github.io/" />
+    <meta
+      property="og:image"
+      content="https://yahrour.github.io/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Youssef Ahrour, Backend Developer: backend systems built to survive failure."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Youssef Ahrour · Backend Developer" />
+    <meta
+      name="twitter:description"
+      content="Backend Developer. View my projects and get in touch."
+    />
+    <meta
+      name="twitter:image"
+      content="https://yahrour.github.io/og-image.png"
+    />
     <script>
       (() => {
         const savedTheme = localStorage.getItem("theme");
@@ -19,6 +51,19 @@
           document.documentElement.classList.remove("dark");
         }
       })();
+
+      // GitHub Pages serves static files with no SPA fallback, so a direct hit
+      // or refresh on a client-side route like /projects has no matching file
+      // and lands on 404.html. That page forwards the requested path here as
+      // "?redirect=<path>"; restore it before the app renders so the router
+      // sees the original URL instead of "/".
+      (() => {
+        const params = new URLSearchParams(window.location.search);
+        const redirect = params.get("redirect");
+        if (redirect) {
+          window.history.replaceState(null, "", redirect);
+        }
+      })();
     </script>
     <style>
       html {
@@ -28,10 +73,18 @@
         background-color: rgb(26, 26, 26);
       }
     </style>
-    <title>portfolio</title>
+    <title>Youssef Ahrour · Backend Developer</title>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      This portfolio needs JavaScript to run. You can reach me directly at
+      <a href="mailto:youssefahrour.contact@gmail.com"
+        >youssefahrour.contact@gmail.com</a
+      >
+      or on
+      <a href="https://github.com/yahrour">GitHub</a>.
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
