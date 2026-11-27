@@ -11,7 +11,7 @@ export const socials = [
   },
   {
     name: "LinkedIn",
-    href: "https://linkedin.com/in/youssef-ahrour-2177a6383",
+    href: "https://linkedin.com/in/youssef-ahrour",
     label: "linkedin.com/in/youssef-ahrour",
   },
 ];
