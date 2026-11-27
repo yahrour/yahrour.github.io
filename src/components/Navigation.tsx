@@ -3,16 +3,13 @@ import ThemeToggle from "./ThemeToggle";
 
 export default function Navigation() {
   return (
-    <nav className="w-full border-bcolor border-b pb-4">
-      <ul className="text-secondary mx-auto flex max-w-xl items-center justify-between">
-        <li>
-          <ThemeToggle />
-        </li>
+    <nav className="border-bcolor relative w-full border-b pb-4 max-sm:pb-3">
+      <ul className="text-secondary mx-auto flex max-w-xl flex-wrap items-center justify-center gap-x-20 gap-y-2 max-md:gap-x-12 max-sm:gap-x-4 max-[360px]:flex-nowrap max-[360px]:gap-x-3">
         <li>
           <NavLink
             to={"/"}
             className={({ isActive }) =>
-              `font-medium transition-colors duration-300 ${
+              `inline-block -mx-2 cursor-pointer px-2 py-1 font-medium transition-colors duration-300 ${
                 isActive
                   ? "text-black dark:text-white"
                   : "text-secondary hover:text-black dark:hover:text-white"
@@ -26,7 +23,7 @@ export default function Navigation() {
           <NavLink
             to="/projects"
             className={({ isActive }) =>
-              `font-medium transition-colors duration-300 ${
+              `inline-block -mx-2 cursor-pointer px-2 py-1 font-medium transition-colors duration-300 ${
                 isActive
                   ? "text-black dark:text-white"
                   : "text-secondary hover:text-black dark:hover:text-white"
@@ -40,7 +37,7 @@ export default function Navigation() {
           <NavLink
             to={"/skills"}
             className={({ isActive }) =>
-              `font-medium transition-colors duration-300 ${
+              `inline-block -mx-2 cursor-pointer px-2 py-1 font-medium transition-colors duration-300 ${
                 isActive
                   ? "text-black dark:text-white"
                   : "text-secondary hover:text-black dark:hover:text-white"
@@ -54,7 +51,7 @@ export default function Navigation() {
           <NavLink
             to={"/contact"}
             className={({ isActive }) =>
-              `font-medium transition-colors duration-300 ${
+              `inline-block -mx-2 cursor-pointer px-2 py-1 font-medium transition-colors duration-300 ${
                 isActive
                   ? "text-black dark:text-white"
                   : "text-secondary hover:text-black dark:hover:text-white"
@@ -65,6 +62,9 @@ export default function Navigation() {
           </NavLink>
         </li>
       </ul>
+      <div className="absolute top-1/2 right-0 -translate-y-1/2 max-[360px]:static max-[360px]:mt-2 max-[360px]:flex max-[360px]:translate-y-0 max-[360px]:justify-center">
+        <ThemeToggle />
+      </div>
     </nav>
   );
 }

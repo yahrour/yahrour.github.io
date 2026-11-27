@@ -7,12 +7,12 @@ export default function Skills() {
       <div className="space-y-6">
         {Object.entries(skills).map(([category, items]) => (
           <div key={category}>
-            <h3 className="text-muted-foreground mb-2 text-sm">{category}</h3>
+            <h3 className="text-secondary mb-2 text-sm">{category}</h3>
             <div className="flex flex-wrap gap-2">
               {items.map((skill) => (
                 <span
                   key={skill}
-                  className="border-border rounded-sm border px-3 py-1 text-xs"
+                  className="border-bcolor rounded-sm border px-3 py-1 text-xs"
                 >
                   {skill}
                 </span>

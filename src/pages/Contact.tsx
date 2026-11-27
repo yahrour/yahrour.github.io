@@ -22,7 +22,11 @@ export default function Contact() {
                 </span>
                 <div className="flex items-center gap-2 mt-1 sm:mt-0">
                   <Link
-                    to={social.href}
+                    to={
+                      social.name === "Email"
+                        ? `mailto:${social.href}`
+                        : social.href
+                    }
                     className="underline wrap-break-word mt-1 sm:mt-0"
                     target="_blank"
                   >
